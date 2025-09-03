@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت نام لاتاری ۲۰۲۷ | برنامه ویزای تنوع ایالات متحده</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'IRANSans', Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: #333;
+      background-color: #f5f5f5;
+    }
+
+    /* اضافه کردن اسکرول نرم */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1rem;
+    }
+
+    .logo img {
+      height: 50px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      color: #333;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #007bff;
+    }
+
+    .hero {
+      background-color: #007bff; /* پس‌زمینه آبی برای کادر هدر */
+      background-image: url('https://images.unsplash.com/photo-1501594907352-04e1849d99b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=500&q=80'); /* تصویر مرتبط با لاتاری/آمریکا */
+      background-size: cover;
+      background-position: center;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: #000000; /* سیاه پررنگ برای عنوان */
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: white; /* متن سفید برای خوانایی روی پس‌زمینه آبی */
+    }
+
+    .cta-button {
+      background-color: #dc3545; /* پس‌زمینه قرمز برای دکمه */
+      color: white;
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .cta-button:hover {
+      background-color: #c82333; /* قرمز تیره‌تر برای هاور */
+    }
+
+    .content {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .content h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #000000; /* سیاه پررنگ برای عناوین */
+      text-align: center;
+    }
+
+    .content p {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      text-align: justify;
+    }
+
+    .registration-time {
+      background-color: #ffffff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .registration-time h3 {
+      font-size: 1.5rem;
+      color: #000000; /* سیاه پررنگ برای عنوان */
+      margin-bottom: 1rem;
+    }
+
+    .registration-time p {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .countdown div {
+      background-color: #007bff;
+      color: white;
+      padding: 1rem;
+      border-radius: 5px;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .countdown div span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .countdown div small {
+      font-size: 0.8rem;
+    }
+
+    .lottery-info, .requirements-info, .schedule-info, .register-form {
+      background-color: #ffffff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .lottery-info h3, .requirements-info h3, .schedule-info h3, .register-form h3 {
+      font-size: 1.5rem;
+      color: #000000; /* سیاه پررنگ برای عنوان */
+      margin-bottom: 1rem;
+    }
+
+    .lottery-info p, .requirements-info p, .schedule-info p {
+      font-size: 1rem;
+      color: #333;
+      text-align: justify;
+    }
+
+    .register-form label {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+      text-align: right;
+    }
+
+    .register-form input, .register-form select {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .register-form input[type="file"] {
+      padding: 0.3rem;
+    }
+
+    .register-form button {
+      background-color: #dc3545;
+      color: white;
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .register-form button:hover {
+      background-color: #c82333;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .step {
+      background-color: #ffffff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+    }
+
+    .step h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #000000; /* سیاه پررنگ برای عنوان */
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .cta-button {
+        padding: 0.6rem 1.5rem;
+        font-size: 1rem;
+      }
+
+      .registration-time h3, .lottery-info h3, .requirements-info h3, .schedule-info h3, .register-form h3 {
+        font-size: 1.3rem;
+      }
+
+      .registration-time p, .lottery-info p, .requirements-info p, .schedule-info p {
+        font-size: 1rem;
+      }
+
+      .countdown {
+        gap: 0.5rem;
+      }
+
+      .countdown div {
+        padding: 0.8rem;
+        min-width: 50px;
+      }
+
+      .countdown div span {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* فونت فارسی */
+    @font-face {
+      font-family: 'IRANSans';
+      src: url('https://cdn.fontcdn.ir/Font/Persian/IRANSans/IRANSans.woff') format('woff');
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: 'IRANSans';
+      src: url('https://cdn.fontcdn.ir/Font/Persian/IRANSans/IRANSans-Bold.woff') format('woff');
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <img src="https://via.placeholder.com/150x50?text=لوگو" alt="لوگو">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">خانه</a></li>
+          <li><a href="#about">درباره لاتاری</a></li>
+          <li><a href="#register">ثبت‌نام</a></li>
+          <li><a href="#faq">سوالات متداول</a></li>
+          <li><a href="#contact">تماس با ما</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>ثبت‌نام لاتاری ۲۰۲۷</h1>
+      <p>فرصتی برای دریافت ویزای تنوع ایالات متحده و شروع زندگی جدید</p>
+      <a href="#register" class="cta-button">اکنون ثبت‌نام کنید</a>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2>برنامه ویزای تنوع (لاتاری) چیست؟</h2>
+    <p>
+      برنامه ویزای تنوع (DV Lottery) هر ساله توسط دولت ایالات متحده برگزار می‌شود و به افراد از کشورهای واجد شرایط این امکان را می‌دهد تا برای دریافت ویزای مهاجرتی اقدام کنند. این برنامه فرصتی استثنایی برای کسانی است که رویای زندگی در آمریکا را دارند.
+    </p>
+    <p>
+      ما در اینجا به شما کمک می‌کنیم تا فرآیند ثبت‌نام را به ساده‌ترین شکل ممکن انجام دهید. کافی است مراحل زیر را دنبال کنید تا شانس خود را برای برنده شدن در لاتاری ۲۰۲۷ امتحان کنید.
+    </p>
+
+    <div class="registration-time">
+      <h3>زمان ثبت‌نام لاتاری ۲۰۲۷</h3>
+      <p>
+        ثبت‌نام لاتاری ۲۰۲۷ از <strong>۲ اکتبر ۲۰۲۵</strong> ساعت ۱۹:۳۰ به وقت تهران آغاز شده و تا <strong>۷ نوامبر ۲۰۲۵</strong> ساعت ۲۰:۳۰ ادامه خواهد داشت. زمان باقی‌مانده را از دست ندهید!
+      </p>
+      <div class="countdown">
+        <div>
+          <span id="days">00</span>
+          <small>روز</small>
+        </div>
+        <div>
+          <span id="hours">00</span>
+          <small>ساعت</small>
+        </div>
+        <div>
+          <span id="minutes">00</span>
+          <small>دقیقه</small>
+        </div>
+        <div>
+          <span id="seconds">00</span>
+          <small>ثانیه</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="register-form" id="register">
+      <h3>فرم ثبت‌نام لاتاری ۲۰۲۷</h3>
+      <div>
+        <label for="full-name">نام و نام خانوادگی</label>
+        <input type="text" id="full-name" placeholder="نام و نام خانوادگی خود را وارد کنید" required>
+      </div>
+      <div>
+        <label for="email">ایمیل</label>
+        <input type="email" id="email" placeholder="ایمیل خود را وارد کنید" required>
+      </div>
+      <div>
+        <label for="country">کشور محل تولد</label>
+        <select id="country" required>
+          <option value="" disabled selected>کشور خود را انتخاب کنید</option>
+          <option value="iran">ایران</option>
+          <option value="afghanistan">افغانستان</option>
+          <option value="other">سایر</option>
+        </select>
+      </div>
+      <div>
+        <label for="photo">آپلود عکس (مطابق استاندارد لاتاری)</label>
+        <input type="file" id="photo" accept="image/*" required>
+      </div>
+      <button type="button" onclick="alert('فرم با موفقیت ارسال شد!')">ارسال فرم</button>
+    </div>
+
+    <h2>مراحل ثبت‌نام</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>۱. بررسی شرایط</h3>
+        <p>اطمینان حاصل کنید که کشور شما در لیست کشورهای واجد شرایط قرار دارد.</p>
+      </div>
+      <div class="step">
+        <h3>۲. تکمیل اطلاعات</h3>
+        <p>فرم آنلاین را با اطلاعات دقیق و معتبر پر کنید.</p>
+      </div>
+      <div class="step">
+        <h3>۳. ارسال درخواست</h3>
+        <p>درخواست خود را قبل از پایان مهلت ثبت‌نام ارسال کنید.</p>
+      </div>
+      <div class="step">
+        <h3>۴. دریافت تأییدیه</h3>
+        <p>پس از ارسال، کد تأییدیه خود را دریافت کنید و وضعیت درخواست را بررسی کنید.</p>
+      </div>
+    </div>
+
+    <div class="lottery-info" id="about">
+      <h3>لاتاری گرین کارت چیست؟</h3>
+      <p>
+        برنامه لاتاری گرین کارت آمریکا ساده‌ترین و ارزان‌ترین روش برای مهاجرت به آمریکا است. برای ثبت نام در برنامه لاتاری آمریکا که هر سال برگزار می‌شود، نیاز به شرایط خاص و ویژه ای ندارید و تقریبا همه افراد می‌توانند در لاتاری آمریکا ثبت نام کنند. برندگان هر دوره از لاتاری آمریکا پس از دریافت ویزای لاتاری، می‌توانند همراه با خانواده خود (یعنی همسر و فرزندان زیر 21 سال مجردشان) وارد کشور آمریکا شوند و ضمن زندگی همیشگی در کشور آمریکا، از امتیازات شهروندان آمریکایی همچون کار در آمریکا، افتتاح حساب بانکی، تحصیل در آمریکا، اخذ شماره تامین اجتماعی آمریکا و... بهره‌مند شوند.
+      </p>
+    </div>
+
+    <div class="requirements-info">
+      <h3>مدارک مورد نیاز جهت ثبت نام لاتاری</h3>
+      <p>
+        تنها مدرک مورد نیاز برای ثبت نام لاتاری آمریکا یک عکس است. عکس لاتاری برای ثبت نام بسیار مهم است و اگر مطابق شرایط مشخصی نباشد، باعث کنار گذاشته شدن متقاضی از قرعه کشی لاتاری خواهد شد. برای ثبت نام لاتاری، هم متقاضی اصلی و هم افراد زیرمجموعه او (همسر و فرزندان زیر 21 سال) نیاز به عکس استاندارد دارند. برای کسب اطلاعات بیشتر حتما مقاله شرایط عکس لاتاری را مطالعه کنید.
+      </p>
+    </div>
+
+    <div class="schedule-info">
+      <h3>تاریخ و زمان شروع و پایان لاتاری ۲۰۲۷</h3>
+      <p>
+        ثبت نام لاتاری آمریکا در تاریخ ۲ اکتبر ساعت ۱۹:۳۰ به وقت تهران آغاز شد و تا ۲۱ روز دیگر از تاریخ امروز یعنی تا ۷ نوامبر ساعت ۲۰:۳۰ ادامه خواهد داشت. وب سایت حامی مهاجر، کارگزار ویزا در ایران است که برای فارسی زبانان، ثبت نام لاتاری را انجام میدهد.
+      </p>
+      <p>
+        ثبت نام لاتاری گرین کارت آمریکا هرسال ابتدای اکتبر ساعت ۱۹:۳۰ به وقت تهران آغاز می شود و انتهای نوامبر ساعت ۲۰:۳۰ به وقت تهران به پایان میرسد. وب سایت حامی مهاجر، کارگزار ویزا در ایران است که برای فارسی زبانان، ثبت نام لاتاری را انجام میدهد. تاریخ دقیق آغاز ثبت نام لاتاری از طریق پیج اینستاگرام حامی مهاجر اطلاع رسانی می شود.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© ۱۴۰۴ | تمامی حقوق برای برنامه لاتاری DV محفوظ است.</p>
+  </footer>
+
+  <script>
+    // تاریخ پایان ثبت‌نام (۷ نوامبر ۲۰۲۵، ساعت ۲۰:۳۰ به وقت تهران)
+    const endDate = new Date('November 7, 2025 20:30:00 GMT+0330').getTime();
+
+    // به‌روزرسانی تایمر هر ثانیه
+    const countdown = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = endDate - now;
+
+      // محاسبه روز، ساعت، دقیقه و ثانیه
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // نمایش مقادیر در صفحه
+      document.getElementById('days').textContent = days < 10 ? '0' + days : days;
+      document.getElementById('hours').textContent = hours < 10 ? '0' + hours : hours;
+      document.getElementById('minutes').textContent = minutes < 10 ? '0' + minutes : minutes;
+      document.getElementById('seconds').textContent = seconds < 10 ? '0' + seconds : seconds;
+
+      // اگر زمان به پایان رسید
+      if (distance < 0) {
+        clearInterval(countdown);
+        document.querySelector('.countdown').innerHTML = '<p>مهلت ثبت‌نام به پایان رسیده است!</p>';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
